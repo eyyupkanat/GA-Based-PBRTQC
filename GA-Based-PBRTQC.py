@@ -26,11 +26,6 @@ def inv_boxcox(y, lmbda):
         return np.power(lmbda * y + 1, 1 / lmbda)
 
 def generate_error_multipliers(total_error):
-    """
-    Verilen total_error değerine göre 6 test senaryosu için hata multiplikatörleri üretir.
-    Pozitif senaryolar: total_error'un yarısı, tamamı, iki katı kadar pozitif.
-    Negatif senaryolar: total_error'un yarısı, tamamı, iki katı kadar negatif.
-    """
     factors = [0.5, 1.0, 2.0, -0.5, -1.0, -2.0]
     return [1 + factor * total_error for factor in factors]
 
@@ -44,10 +39,6 @@ def apply_winsorization(data, lower, upper):
     return data
 
 def apply_boxcox(data, lambda_value=None):
-    """
-    Verinin pozitif olması için kaydırma yapıldıktan sonra,
-    eğer lambda_value verilmişse onu kullanır; aksi halde MLE yöntemiyle optimal lambda değeri bulunur.
-    """
     shifted_data = data['result_final'] - data['result_final'].min() + 1
     if lambda_value is None:
         lambda_value = boxcox_normmax(shifted_data, method='mle')
@@ -698,5 +689,6 @@ if __name__ == '__main__':
         "test_day_count": TEST_DAY_COUNT
     })
     print(f"Final Train FAR: {far_value:.2f} / 1000")
+
 
 
